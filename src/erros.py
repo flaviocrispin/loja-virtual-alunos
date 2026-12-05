@@ -14,3 +14,7 @@ class CupomInvalido(ErroLoja):
 
 class ItemInvalido(ErroLoja):
     """Item de carrinho com dados inválidos."""
+
+
+class QuantidadeInvalida(ItemInvalido):
+    """Quantidade de item zero, negativa ou não inteira."""
