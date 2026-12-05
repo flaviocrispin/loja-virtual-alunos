@@ -27,3 +27,12 @@ def test_cupom_ignora_maiusculas_e_espacos():
 def test_cupom_inexistente_lanca_erro():
     with pytest.raises(CupomInvalido):
         total_pedido(carrinho_de_200(), "XYZ")
+
+
+def test_primeiracompra_da_quinze_por_cento_no_primeiro_pedido():
+    assert total_pedido(carrinho_de_200(), "PRIMEIRACOMPRA", primeiro_pedido=True) == 170.0
+
+
+def test_primeiracompra_recusado_fora_do_primeiro_pedido():
+    with pytest.raises(CupomInvalido):
+        total_pedido(carrinho_de_200(), "PRIMEIRACOMPRA", primeiro_pedido=False)

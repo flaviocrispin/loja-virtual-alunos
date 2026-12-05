@@ -2,8 +2,8 @@
 
 from dataclasses import dataclass
 
-from erros import ItemInvalido
-from utils import arredonda_moeda
+from erros import ItemInvalido, QuantidadeInvalida
+from utils import arredonda_moeda, eh_inteiro_positivo
 
 
 @dataclass
@@ -11,6 +11,19 @@ class Item:
     nome: str
     preco: float
     quantidade: int
+
+
+def valida_quantidade(quantidade) -> int:
+    """Devolve a quantidade se for um inteiro maior que zero.
+
+    Lança QuantidadeInvalida caso contrário.
+    """
+    if not eh_inteiro_positivo(quantidade):
+        raise QuantidadeInvalida(
+            f"Quantidade inválida: {quantidade!r}. "
+            "Informe um número inteiro maior que zero."
+        )
+    return quantidade
 
 
 class Carrinho:
@@ -21,6 +34,7 @@ class Carrinho:
         """Adiciona um produto ao carrinho."""
         if preco < 0:
             raise ItemInvalido(f"Preço negativo para '{nome}': {preco}")
+        valida_quantidade(quantidade)
         self._itens.append(Item(nome, preco, quantidade))
 
     @property
