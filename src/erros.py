@@ -22,3 +22,11 @@ class QuantidadeInvalida(ItemInvalido):
 
 class PesoInvalido(ErroLoja, ValueError):
     """Peso de pedido negativo."""
+
+
+class ProdutoInexistente(ErroLoja):
+    """Produto não encontrado no catálogo."""
+
+
+class ProdutoIndisponivel(ErroLoja):
+    """Produto sem estoque."""
