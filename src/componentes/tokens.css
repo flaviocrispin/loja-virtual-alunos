@@ -1,0 +1,57 @@
+/* Design tokens da loja virtual */
+:root {
+  --cor-primaria: #0f766e;
+  --cor-primaria-escura: #115e59;
+  --cor-destaque: #f59e0b;
+  --cor-texto: #1f2937;
+  --cor-texto-suave: #6b7280;
+  --cor-fundo: #ffffff;
+  --cor-fundo-suave: #f3f4f6;
+  --cor-borda: #e5e7eb;
+  --cor-erro: #b91c1c;
+  --cor-sucesso: #15803d;
+  --cor-indisponivel: #9ca3af;
+
+  --fonte-base: "Inter", system-ui, sans-serif;
+  --tamanho-texto: 16px;
+  --tamanho-titulo: 20px;
+
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 16px;
+  --espaco-4: 24px;
+
+  --raio: 8px;
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.botao {
+  font: 600 var(--tamanho-texto) var(--fonte-base);
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio);
+  border: none;
+  cursor: pointer;
+}
+.botao--primario { background: var(--cor-primaria); color: #fff; }
+.botao--primario:hover { background: var(--cor-primaria-escura); }
+.botao--secundario {
+  background: var(--cor-fundo);
+  color: var(--cor-primaria);
+  border: 1px solid var(--cor-primaria);
+}
+.botao:disabled { background: var(--cor-indisponivel); color: #fff; cursor: not-allowed; }
+
+.cartao {
+  background: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: var(--espaco-3);
+}
+
+.selo { font-size: 12px; padding: 2px var(--espaco-2); border-radius: 999px; }
+.selo--indisponivel { background: var(--cor-fundo-suave); color: var(--cor-indisponivel); }
+
+.aviso { padding: var(--espaco-3); border-radius: var(--raio); }
+.aviso--erro { background: #fef2f2; color: var(--cor-erro); }
+.aviso--sucesso { background: #f0fdf4; color: var(--cor-sucesso); }

@@ -1,0 +1,12 @@
+<!-- Cartão de produto na vitrine. -->
+<article class="cartao cartao-produto">
+  <img src="{{ produto.imagem }}" alt="{{ produto.nome }}" width="160" height="160">
+  <h3>{{ produto.nome }}</h3>
+  <p class="preco">{{ produto.preco | moeda }}</p>
+  {% if not produto.disponivel %}
+    <span class="selo selo--indisponivel">Indisponível</span>
+  {% endif %}
+  <button class="botao botao--primario" type="button" {% if not produto.disponivel %}disabled{% endif %}>
+    Adicionar ao carrinho
+  </button>
+</article>
