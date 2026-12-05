@@ -45,5 +45,5 @@ class Carrinho:
         """Soma de preço x quantidade de todos os itens."""
         total = 0.0
         for item in self._itens:
-            total += item.preco * item.quantidade
+            total = item.preco * item.quantidade
         return arredonda_moeda(total)
