@@ -1,0 +1,16 @@
+"""Exceções de regra de negócio da loja.
+
+Todo erro de negócio deve herdar de ErroLoja.
+"""
+
+
+class ErroLoja(Exception):
+    """Base de todas as exceções de regra de negócio da loja."""
+
+
+class CupomInvalido(ErroLoja):
+    """Código de cupom inexistente ou não aplicável ao pedido."""
+
+
+class ItemInvalido(ErroLoja):
+    """Item de carrinho com dados inválidos."""
